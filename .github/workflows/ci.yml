@@ -47,3 +47,12 @@ jobs:
             pytest.xml
           show-diffcover: 'true'
 
+      - name: Review agent
+        timeout-minutes: 10
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: poetry run python agent.py $REPOSITORY $PR_NUMBER
